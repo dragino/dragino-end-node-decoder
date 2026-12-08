@@ -304,17 +304,17 @@ function gatewayModelName(value) {
 
 function meshFrequencyProfile(value) {
   switch (value) {
-    case 0x01: return { profile: "CN", frequency_mhz: 489.875, region: "China mainland" };
-    case 0x02: return { profile: "EU", frequency_mhz: 869.525, region: "Europe" };
-    case 0x03: return { profile: "RU", frequency_mhz: 868.825, region: "Russia" };
-    case 0x04: return { profile: "BR", frequency_mhz: 904.875, region: "Brazil" };
-    case 0x05: return { profile: "IN", frequency_mhz: 866.375, region: "India, Nepal, Kazakhstan" };
-    case 0x06: return { profile: "US", frequency_mhz: 921.375, region: "United States, Australia/New Zealand, Korea, Taiwan, Malaysia" };
-    case 0x07: return { profile: "JP", frequency_mhz: 921.875, region: "Japan" };
-    case 0x08: return { profile: "TH", frequency_mhz: 922.375, region: "Thailand" };
-    case 0x09: return { profile: "SG", frequency_mhz: 920.875, region: "Singapore" };
-    case 0x0A: return { profile: "PH", frequency_mhz: 916.375, region: "Philippines" };
-    default: return { profile: "UNKNOWN", frequency_mhz: null, region: "UNKNOWN" };
+    case 0x01: return { profile: "CN", frequency_mhz: 489.875 };
+    case 0x02: return { profile: "EU", frequency_mhz: 869.525 };
+    case 0x03: return { profile: "RU", frequency_mhz: 868.825 };
+    case 0x04: return { profile: "BR", frequency_mhz: 904.875 };
+    case 0x05: return { profile: "IN", frequency_mhz: 866.375 };
+    case 0x06: return { profile: "US", frequency_mhz: 921.375 };
+    case 0x07: return { profile: "JP", frequency_mhz: 921.875 };
+    case 0x08: return { profile: "TH", frequency_mhz: 922.375 };
+    case 0x09: return { profile: "SG", frequency_mhz: 920.875 };
+    case 0x0A: return { profile: "PH", frequency_mhz: 916.375 };
+    default: return { profile: "UNKNOWN", frequency_mhz: null };
   }
 }
 
@@ -357,7 +357,6 @@ function decodeMa01Ln(bytes, port) {
       data.MESH_FIRMWARE_VERSION = meshFirmwareVersion(bytes[8], bytes[9]);
       data.MESH_FREQUENCY_PROFILE = meshFreq.profile;
       data.MESH_FREQUENCY_MHZ = meshFreq.frequency_mhz;
-      data.MESH_REGION = meshFreq.region;
     }
 
     return {
