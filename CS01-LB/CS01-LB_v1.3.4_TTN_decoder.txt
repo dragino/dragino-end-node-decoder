@@ -148,7 +148,7 @@ function Decoder(bytes, port) {
         data_sum+=data;
     }
     return{
-	  Node_type:"CT04",
+	  Node_type:"CS01-LB",
     Bat_V:Bat,
     DATALOG:data_sum
     };    
