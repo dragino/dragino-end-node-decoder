@@ -18,8 +18,12 @@ function datalog(i,bytes){
   return string;
 }
 
-function datalog2(i,bytes){
-  var aa= parseFloat((bytes[i]<<8 | bytes[i+1])/100).toFixed(2); 
+function datalog2(i,y,bytes){
+  var aa;
+  if(y==0)
+  aa= parseFloat((bytes[i]<<8 | bytes[i+1])/100).toFixed(2);
+  else
+  aa= parseFloat((bytes[i]<<16 | bytes[i+1]<<8 | bytes[i+2])/1000).toFixed(3); 
   var string='['+ aa +']'+',';  
   return string;
 }
@@ -130,17 +134,21 @@ function Decoder(bytes, port) {
   }
   else if(fport==7)
   {
-    var Bat= (bytes[0]<<8 | bytes[1])/1000;
-    for(var k=2;k<bytes.length;k=k+2)
+    var Bat= ((bytes[0]<<8 | bytes[1])& 0x1FFF)/1000;
+    var Resolution= (bytes[0]&0x80)>>7;
+    var Resolution_byte=2;
+    if(Resolution==1)
+     Resolution_byte=3;
+    for(var k=2;k<bytes.length;k=k+Resolution_byte)
     {
-      data= datalog2(k,bytes);
+      data= datalog2(k,Resolution,bytes);
       if(k=='2')
         data_sum=data;
       else
         data_sum+=data;
     }
     return{
-	  Node_type:"CS01-LB",
+	  Node_type:"CT04",
     Bat_V:Bat,
     DATALOG:data_sum
     };    
@@ -155,14 +163,14 @@ function Decoder(bytes, port) {
     decode.Current2_mA=(bytes[5]<<16 | bytes[6]<<8 | bytes[7]);
     decode.Current3_mA=(bytes[8]<<16 | bytes[9]<<8 | bytes[10]);
     decode.Current4_mA=(bytes[11]<<16 | bytes[12]<<8 | bytes[13]);
-    decode.Max_current1_mA=(bytes[14]<<16 | bytes[15]<<8 | bytes[16]);
-    decode.Max_current2_mA=(bytes[17]<<16 | bytes[18]<<8 | bytes[19]);
-    decode.Max_current3_mA=(bytes[20]<<16 | bytes[21]<<8 | bytes[22]);
-    decode.Max_current4_mA=(bytes[23]<<16 | bytes[24]<<8 | bytes[25]);
-    decode.Avg_current1_mA=(bytes[26]<<16 | bytes[27]<<8 | bytes[28]);
-    decode.Avg_current2_mA=(bytes[29]<<16 | bytes[30]<<8 | bytes[31]);
-    decode.Avg_current3_mA=(bytes[32]<<16 | bytes[33]<<8 | bytes[34]);
-    decode.Avg_current4_mA=(bytes[35]<<16 | bytes[36]<<8 | bytes[37]);
+    decode.Avg_current1_mA=(bytes[14]<<16 | bytes[15]<<8 | bytes[16]);
+    decode.Avg_current2_mA=(bytes[17]<<16 | bytes[18]<<8 | bytes[19]);
+    decode.Avg_current3_mA=(bytes[20]<<16 | bytes[21]<<8 | bytes[22]);
+    decode.Avg_current4_mA=(bytes[23]<<16 | bytes[24]<<8 | bytes[25]);
+    decode.Max_current1_mA=(bytes[26]<<16 | bytes[27]<<8 | bytes[28]);
+    decode.Max_current2_mA=(bytes[29]<<16 | bytes[30]<<8 | bytes[31]);
+    decode.Max_current3_mA=(bytes[32]<<16 | bytes[33]<<8 | bytes[34]);
+    decode.Max_current4_mA=(bytes[35]<<16 | bytes[36]<<8 | bytes[37]);
     return decode;
   }
   else if(fport==0x03)  
